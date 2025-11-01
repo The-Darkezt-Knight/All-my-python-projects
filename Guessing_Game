@@ -1,0 +1,107 @@
+from ctypes import alignment
+import sys
+from tabnanny import check
+from PySide6.QtCore import Qt
+import random as ran
+from PySide6.QtWidgets import (
+    QApplication, QPushButton, QVBoxLayout, QSizePolicy, QHBoxLayout, QLineEdit, QLabel, QWidget, QMessageBox
+)
+random_int = ran.randint(1, 10)
+class Guessing_Game(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.setFixedSize(600, 400)
+        self.setWindowTitle("Guessing Game")
+    
+        self.setStyleSheet(
+            """
+            QWidget{
+            background-color: #123456;
+            font-family: sans-serif;
+            font-size: 26px;
+            }
+            
+            QLabel#guessing_label{
+                font-family: sans-serrif;
+                font-size: 20px;
+            }
+            
+            QLineEdit{
+                border: 1px solid #aaa;
+                border-radius: 10px;
+                min-width: 250px;
+                max-width: 250px;
+                padding: 10px;
+                
+            }
+            
+            QPushButton{
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            }
+            
+            QPushButton:hover{
+            background-color: #2980b9;
+            }
+            """
+        )
+        
+        self.title = QLabel("Welcome to a guessing game!")
+        self.guessing_label = QLabel("Your guess:")
+        self.guessing_label.setObjectName("guessing_label")
+        self.guessing_field = QLineEdit()
+        self.guessing_field.setMaximumHeight(50)
+        self.button = QPushButton("Guess!")
+        self.button.clicked.connect(self.check_guess)
+           
+        main_layout = QVBoxLayout()
+        main_layout.setContentsMargins(40, 20, 40, 30)
+        main_layout.addWidget(self.title, alignment=Qt.AlignHCenter)
+        main_layout.setSpacing(50)
+        
+        form_layout = QHBoxLayout()
+        form_layout.addWidget(self.guessing_label, alignment= Qt.AlignHCenter)
+        form_layout.addWidget(self.guessing_field)
+        form_layout.setContentsMargins(40, 0, 40, 0)       
+        main_layout.addLayout(form_layout)
+        
+        main_layout.addWidget(self.button, alignment= Qt.AlignHCenter)
+        
+                
+        main_layout.addStretch()
+        
+        
+        self.setLayout(main_layout)
+        
+    def check_guess(self):
+        self.title = random_int
+        guess_text = self.guessing_field.text()
+        
+        if not guess_text.isdigit():
+            QMessageBox.warning(self, "Invalid input", "Input must only be integers!")
+            return
+        else:
+            guess = int(guess_text)
+            if guess < random_int:
+                if guess + 3 >= random_int:
+                    QMessageBox.information(self, "Hint", "A little higher!")
+                else:
+                    QMessageBox.information(self, "Hint", "Higher!")
+            elif guess > random_int:
+                if guess - 3 <= random_int:
+                    QMessageBox.information(self, "Hint", "A little lower!")
+                else:
+                    QMessageBox.information(self, "Hint", "Lower!")
+            else:
+                QMessageBox.information(self, "Hint", "You got it!")
+                sys.exit()
+        
+
+        
+app = QApplication(sys.argv)
+window = Guessing_Game()
+window.show()
+sys.exit(app.exec())
+            

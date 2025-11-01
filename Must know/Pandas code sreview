@@ -1,0 +1,45 @@
+'''
+#the file path
+file_path = "accounts.csv"
+
+#checks whether a file path exists or not
+if os.path.exists(file_path):
+    df = pd.read_csv(file_path)
+else:
+    df = pd.DataFrame(columns=["Username", "Password"])
+    
+accounts = {"Username": username , "Password": password}
+df.loc[len(df)] = accounts                        
+df.to_csv(file_path, index = False)
+
+#Pandas code for editing an existing account   
+#code for accessing a specific value given a location in the df         
+current_password = df.loc[df["Username"] == choice, "Password"].values[0]
+print(f"old password is: {current_password}")
+                            
+#code for replacing the password
+df["Password"] = df["Password"].replace(current_password, new_password)  
+print(f"System Message: {choice} was successfully edited!")
+
+#Code for deleting an account through username
+if df.empty:
+    print("System Message: No accounts exist!")
+else:
+    for index, row in df.iterrows():
+        print(f"{row["Username"]} | {row["Password"]}") 
+        choice = input("System Message: Account to delete: ")
+        if choice in df["Username"].values:
+            row_to_del = df.loc[df["Username"] == choice].index
+            df = df.drop(row_to_del)
+            df.to_csv(file_path, index = False)
+            print(f"System Message: {choice} was successfully deleted!")
+            
+#What you need to know:
+'''
+
+'''
+[] = is for accessing indexes, locations
+{} = defining something
+() = performing an operation
+no braces = accessing a value
+'''
